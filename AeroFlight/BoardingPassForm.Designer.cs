@@ -31,13 +31,14 @@
             lblFlightInfoBoarding = new Label();
             dgvPassengers = new DataGridView();
             btnClose = new Button();
+            btnExport = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvPassengers).BeginInit();
             SuspendLayout();
             // 
             // lblFlightInfoBoarding
             // 
             lblFlightInfoBoarding.AutoSize = true;
-            lblFlightInfoBoarding.Location = new Point(253, 59);
+            lblFlightInfoBoarding.Location = new Point(127, 74);
             lblFlightInfoBoarding.Name = "lblFlightInfoBoarding";
             lblFlightInfoBoarding.Size = new Size(238, 32);
             lblFlightInfoBoarding.TabIndex = 0;
@@ -45,17 +46,18 @@
             // 
             // dgvPassengers
             // 
+            dgvPassengers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPassengers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPassengers.Location = new Point(253, 204);
+            dgvPassengers.Location = new Point(127, 155);
             dgvPassengers.Name = "dgvPassengers";
             dgvPassengers.ReadOnly = true;
             dgvPassengers.RowHeadersWidth = 82;
-            dgvPassengers.Size = new Size(964, 525);
+            dgvPassengers.Size = new Size(1097, 525);
             dgvPassengers.TabIndex = 1;
             // 
             // btnClose
             // 
-            btnClose.Location = new Point(253, 765);
+            btnClose.Location = new Point(127, 715);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(150, 46);
             btnClose.TabIndex = 2;
@@ -63,11 +65,22 @@
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
             // 
+            // btnExport
+            // 
+            btnExport.Location = new Point(971, 715);
+            btnExport.Name = "btnExport";
+            btnExport.Size = new Size(253, 46);
+            btnExport.TabIndex = 3;
+            btnExport.Text = "Експортувати у .txt";
+            btnExport.UseVisualStyleBackColor = true;
+            btnExport.Click += btnExport_Click;
+            // 
             // BoardingPassForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1890, 987);
+            ClientSize = new Size(1443, 883);
+            Controls.Add(btnExport);
             Controls.Add(btnClose);
             Controls.Add(dgvPassengers);
             Controls.Add(lblFlightInfoBoarding);
@@ -83,5 +96,6 @@
         private Label lblFlightInfoBoarding;
         private DataGridView dgvPassengers;
         private Button btnClose;
+        private Button btnExport;
     }
 }

@@ -43,22 +43,22 @@
             // dgvFlights
             // 
             dgvFlights.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvFlights.Location = new Point(437, 123);
+            dgvFlights.Location = new Point(72, 123);
             dgvFlights.Name = "dgvFlights";
             dgvFlights.RowHeadersWidth = 82;
-            dgvFlights.Size = new Size(1081, 656);
+            dgvFlights.Size = new Size(1596, 656);
             dgvFlights.TabIndex = 0;
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(437, 63);
+            txtSearch.Location = new Point(72, 59);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(428, 39);
             txtSearch.TabIndex = 1;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(871, 59);
+            btnSearch.Location = new Point(527, 55);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(150, 46);
             btnSearch.TabIndex = 2;
@@ -68,7 +68,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(1027, 59);
+            btnClear.Location = new Point(699, 55);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(150, 46);
             btnClear.TabIndex = 3;
@@ -78,7 +78,7 @@
             // 
             // btnAddFlight
             // 
-            btnAddFlight.Location = new Point(747, 797);
+            btnAddFlight.Location = new Point(926, 800);
             btnAddFlight.Name = "btnAddFlight";
             btnAddFlight.Size = new Size(208, 46);
             btnAddFlight.TabIndex = 4;
@@ -88,7 +88,7 @@
             // 
             // btnEditFlight
             // 
-            btnEditFlight.Location = new Point(591, 797);
+            btnEditFlight.Location = new Point(770, 800);
             btnEditFlight.Name = "btnEditFlight";
             btnEditFlight.Size = new Size(150, 46);
             btnEditFlight.TabIndex = 5;
@@ -98,7 +98,7 @@
             // 
             // btnDeleteFlight
             // 
-            btnDeleteFlight.Location = new Point(435, 797);
+            btnDeleteFlight.Location = new Point(614, 800);
             btnDeleteFlight.Name = "btnDeleteFlight";
             btnDeleteFlight.Size = new Size(150, 46);
             btnDeleteFlight.TabIndex = 6;
@@ -108,7 +108,7 @@
             // 
             // btnSellTicket
             // 
-            btnSellTicket.Location = new Point(1549, 370);
+            btnSellTicket.Location = new Point(1688, 354);
             btnSellTicket.Name = "btnSellTicket";
             btnSellTicket.Size = new Size(250, 46);
             btnSellTicket.TabIndex = 7;
@@ -118,7 +118,7 @@
             // 
             // btnBoardingPass
             // 
-            btnBoardingPass.Location = new Point(1549, 460);
+            btnBoardingPass.Location = new Point(1688, 437);
             btnBoardingPass.Name = "btnBoardingPass";
             btnBoardingPass.Size = new Size(264, 46);
             btnBoardingPass.TabIndex = 8;

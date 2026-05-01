@@ -46,12 +46,18 @@ namespace AeroFlight
                 return;
             }
 
+            Random rnd = new Random();
+            string[] letters = { "A", "B", "C", "D", "E", "F" };
+            string randomSeat = rnd.Next(1, 31).ToString() + letters[rnd.Next(0, letters.Length)];
+
+
             // Створюємо квиток (строго 1 штука на людину)
             GeneratedTicket = new Ticket
             {
                 FlightNumber = _selectedFlight.FlightNumber,
                 PassengerName = txtPassengerName.Text.Trim(),
-                TicketCount = 1
+                TicketCount = 1,
+                SeatNumber = randomSeat
             };
 
             this.DialogResult = DialogResult.OK;

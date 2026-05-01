@@ -10,5 +10,6 @@ namespace AeroFlight
         public string FlightNumber { get; set; }
         public string PassengerName { get; set; }
         public int TicketCount { get; set; }
+        public string SeatNumber { get; set; }
     }
 }

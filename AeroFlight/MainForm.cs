@@ -132,7 +132,9 @@ namespace AeroFlight
             var filteredFlights = _flights.Where(f =>
                 (f.Route.ToLower().Contains(query) ||
                 (!string.IsNullOrEmpty(f.Waypoints) && f.Waypoints.ToLower().Contains(query)))
-                && f.FreeSeats > 0).ToList();
+                && f.FreeSeats > 0)
+                .OrderBy(f => f.DepartureTime)
+                .ToList();
 
             // Якщо нічого не знайшли
             if (filteredFlights.Count == 0)
