@@ -35,52 +35,54 @@ namespace AeroFlight
         // Обробник натискання кнопки "Зберегти"
         private void btnOK_Click(object sender, EventArgs e)
         {
-            // Валідація: перевірка номеру рейсу (дозволяємо лише букви, цифри та дефіс)
+            // 1. Валідація: перевірка порожніх обов'язкових полів
+            if (string.IsNullOrWhiteSpace(txtFlightNumber.Text) ||
+                string.IsNullOrWhiteSpace(txtRoute.Text) ||
+                string.IsNullOrWhiteSpace(txtDays.Text))
+            {
+                MessageBox.Show("Будь ласка, заповніть усі обов’язкові поля (Номер, Маршрут, Дні польоту).", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Валідація: перевірка номеру рейсу
             if (!txtFlightNumber.Text.All(c => char.IsLetterOrDigit(c) || c == '-'))
             {
                 MessageBox.Show("Номер рейсу може містити лише літери, цифри та дефіс (наприклад: PS-101).", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Валідація: перевірка порожніх полів
-            if (string.IsNullOrWhiteSpace(txtFlightNumber.Text) || string.IsNullOrWhiteSpace(txtRoute.Text))
-            {
-                MessageBox.Show("Будь ласка, заповніть усі обов’язкові поля (Номер та Маршрут).", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Валідація: перевірка маршруту на наявність цифр
+            // 3. Валідація: перевірка маршруту на наявність цифр
             if (txtRoute.Text.Any(char.IsDigit))
             {
                 MessageBox.Show("Маршрут має містити лише літери. Цифри у назві міста не допускаються.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Валідація: перевірка зупинок на наявність цифр
-            if (txtWaypoints.Text.Any(char.IsDigit))
+            // 4. Валідація: перевірка зупинок (якщо поле не порожнє, цифр там бути не повинно)
+            if (!string.IsNullOrWhiteSpace(txtWaypoints.Text) && txtWaypoints.Text.Any(char.IsDigit))
             {
                 MessageBox.Show("Зупинки мають містити лише літери. Цифри у назві міста не допускаються.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Валідація: перевірка днів польоту на наявність цифр
-            if (txtDays.Text.Any(char.IsDigit))
+            // 5. Валідація: НОВА РОЗУМНА ПЕРЕВІРКА ДНІВ ПОЛЬОТУ
+            string daysInput = txtDays.Text.Trim();
+            string[] enteredDays = daysInput.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] validDays = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+
+            foreach (string day in enteredDays)
             {
-                MessageBox.Show("Поле «Дні польоту» має містити лише літери (наприклад: Пн, Ср, Пт). Цифри не допускаються.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (!validDays.Contains(day, StringComparer.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show("Помилка! Введіть дні тижня англійською скорочено (Mon, Tue, Wed, Thu, Fri, Sat, Sun), розділені комами або пробілами.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
             }
 
-            // Валідація: перевірка кількості місць
+            // 6. Валідація: перевірка кількості місць
             if (numTotalSeats.Value <= 0)
             {
                 MessageBox.Show("Кількість місць має бути більшою за нуль.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Валідація: перевірка часу
-            if (dtpDeparture.Value < DateTime.Now && CurrentFlight == null)
-            {
-                MessageBox.Show("Час відправлення не може бути у минулому.", "Помилка валідації", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -92,17 +94,23 @@ namespace AeroFlight
             }
             else
             {
-                // Якщо редагуємо, коригуємо вільні місця, якщо змінилася загальна місткість
+                // Якщо редагуємо, коригуємо вільні місця
                 int difference = (int)numTotalSeats.Value - CurrentFlight.TotalSeats;
                 CurrentFlight.FreeSeats += difference;
+
+                // Захист від мінусових значень (якщо змінили загальну кількість місць, а квитки вже продані)
+                if (CurrentFlight.FreeSeats < 0) CurrentFlight.FreeSeats = 0;
             }
+
+            // Форматуємо дні тижня красиво перед збереженням (наприклад "mon, FR" -> "Mon, Fr")
+            var formattedDays = enteredDays.Select(d => char.ToUpper(d[0]) + d.Substring(1).ToLower());
 
             // Заповнюємо об'єкт даними з форми
             CurrentFlight.FlightNumber = txtFlightNumber.Text.Trim();
             CurrentFlight.Route = txtRoute.Text.Trim();
             CurrentFlight.Waypoints = txtWaypoints.Text.Trim();
-            CurrentFlight.DepartureTime = dtpDeparture.Value;
-            CurrentFlight.FlightDays = txtDays.Text.Trim();
+            CurrentFlight.DepartureTime = dtpDeparture.Value; // Зберігаємо час
+            CurrentFlight.FlightDays = string.Join(", ", formattedDays); // Зберігаємо красиві дні
             CurrentFlight.TotalSeats = (int)numTotalSeats.Value;
 
             this.DialogResult = DialogResult.OK;

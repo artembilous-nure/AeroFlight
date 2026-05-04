@@ -68,11 +68,12 @@
             // 
             // dtpDeparture
             // 
-            dtpDeparture.CustomFormat = "dd.MM.yyyy HH:mm";
+            dtpDeparture.CustomFormat = "HH:mm";
             dtpDeparture.Format = DateTimePickerFormat.Custom;
             dtpDeparture.Location = new Point(476, 381);
             dtpDeparture.Name = "dtpDeparture";
-            dtpDeparture.Size = new Size(400, 39);
+            dtpDeparture.ShowUpDown = true;
+            dtpDeparture.Size = new Size(200, 39);
             dtpDeparture.TabIndex = 3;
             // 
             // txtDays
@@ -122,7 +123,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(353, 230);
+            label2.Location = new Point(346, 230);
             label2.Name = "label2";
             label2.Size = new Size(117, 32);
             label2.TabIndex = 9;
@@ -140,11 +141,11 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(332, 381);
+            label4.Location = new Point(252, 381);
             label4.Name = "label4";
-            label4.Size = new Size(138, 32);
+            label4.Size = new Size(211, 32);
             label4.TabIndex = 11;
-            label4.Text = "Дата та час";
+            label4.Text = "Час відправлення";
             // 
             // label5
             // 
@@ -168,7 +169,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1717, 872);
+            ClientSize = new Size(1066, 847);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);

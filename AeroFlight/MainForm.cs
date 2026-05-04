@@ -38,6 +38,7 @@ namespace AeroFlight
             dgvFlights.Columns["Route"].HeaderText = "Маршрут";
             dgvFlights.Columns["Waypoints"].HeaderText = "Проміжні посадки";
             dgvFlights.Columns["DepartureTime"].HeaderText = "Час вильоту";
+            dgvFlights.Columns["DepartureTime"].DefaultCellStyle.Format = "HH:mm";
             dgvFlights.Columns["FlightDays"].HeaderText = "Дні польоту";
             dgvFlights.Columns["TotalSeats"].HeaderText = "Всього місць";
             dgvFlights.Columns["FreeSeats"].HeaderText = "Вільних місць";
@@ -117,6 +118,57 @@ namespace AeroFlight
             }
         }
 
+        // Допоміжний метод: вираховує РЕАЛЬНУ дату і час наступного рейсу
+        private DateTime GetNextDepartureDate(Flight flight, DateTime currentDateTime)
+        {
+            if (string.IsNullOrEmpty(flight.FlightDays)) return DateTime.MaxValue;
+
+            // Розбиваємо рядок "Mon, Fr" на масив
+            string[] days = flight.FlightDays.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            var flightDaysOfWeek = new System.Collections.Generic.List<DayOfWeek>();
+
+            // Перетворюємо текст на системні дні тижня C#
+            foreach (var d in days)
+            {
+                string dayLower = d.ToLower();
+                if (dayLower == "mon") flightDaysOfWeek.Add(DayOfWeek.Monday);
+                else if (dayLower == "tue") flightDaysOfWeek.Add(DayOfWeek.Tuesday);
+                else if (dayLower == "wed") flightDaysOfWeek.Add(DayOfWeek.Wednesday);
+                else if (dayLower == "thu") flightDaysOfWeek.Add(DayOfWeek.Thursday);
+                else if (dayLower == "fri") flightDaysOfWeek.Add(DayOfWeek.Friday);
+                else if (dayLower == "sat") flightDaysOfWeek.Add(DayOfWeek.Saturday);
+                else if (dayLower == "sun") flightDaysOfWeek.Add(DayOfWeek.Sunday);
+            }
+
+            if (flightDaysOfWeek.Count == 0) return DateTime.MaxValue;
+
+            DateTime bestDate = DateTime.MaxValue;
+
+            foreach (var fd in flightDaysOfWeek)
+            {
+                // Вираховуємо, через скільки днів настане цей день тижня
+                int daysUntil = ((int)fd - (int)currentDateTime.DayOfWeek + 7) % 7;
+
+                // Створюємо дату: сьогоднішній день + кількість днів до вильоту + час вильоту з розкладу
+                DateTime candidateDate = currentDateTime.Date.AddDays(daysUntil).Add(flight.DepartureTime.TimeOfDay);
+
+                // Якщо рейс сьогодні, але його час вже минув (наприклад, зараз 15:00, а рейс був о 10:00)
+                // Значить, наступний такий рейс буде рівно через тиждень (+7 днів)
+                if (candidateDate < currentDateTime)
+                {
+                    candidateDate = candidateDate.AddDays(7);
+                }
+
+                // Шукаємо найближчу дату з усіх доступних днів тижня
+                if (candidateDate < bestDate)
+                {
+                    bestDate = candidateDate;
+                }
+            }
+
+            return bestDate;
+        }
+
         private void btnSearch_Click(object sender, EventArgs e)
         {
             // Зчитуємо текст із поля пошуку і переводимо у нижній регістр для зручного порівняння
@@ -128,12 +180,15 @@ namespace AeroFlight
                 return;
             }
 
+            DateTime now = DateTime.Now;
+
             // Фільтруємо список за нашими правилами
             var filteredFlights = _flights.Where(f =>
                 (f.Route.ToLower().Contains(query) ||
                 (!string.IsNullOrEmpty(f.Waypoints) && f.Waypoints.ToLower().Contains(query)))
                 && f.FreeSeats > 0)
-                .OrderBy(f => f.DepartureTime)
+                // Магія тут: сортуємо за реальною датою наступного вильоту!
+                .OrderBy(f => GetNextDepartureDate(f, now))
                 .ToList();
 
             // Якщо нічого не знайшли
@@ -173,17 +228,19 @@ namespace AeroFlight
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
-                    // Віднімаємо рівно 1 місце
-                    selectedFlight.FreeSeats -= 1;
-                    DataManager.SaveFlights(_flights); // Зберігаємо оновлений розклад
+                    int soldCount = form.GeneratedTickets.Count;
 
-                    // Зберігаємо новий квиток у базу квитків
+                    // Віднімаємо потрібну кількість місць
+                    selectedFlight.FreeSeats -= soldCount;
+                    DataManager.SaveFlights(_flights);
+
+                    // Зберігаємо нові квитки у базу
                     var tickets = DataManager.LoadTickets();
-                    tickets.Add(form.GeneratedTicket);
+                    tickets.AddRange(form.GeneratedTickets); // AddRange додає одразу весь список
                     DataManager.SaveTickets(tickets);
 
-                    RefreshGrid(_flights); // Оновлюємо таблицю
-                    MessageBox.Show($"Квиток на ім'я {form.GeneratedTicket.PassengerName} успішно оформлено!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    RefreshGrid(_flights);
+                    MessageBox.Show($"Успішно оформлено квитків: {soldCount} на ім'я {form.GeneratedTickets[0].PassengerName}!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
         }

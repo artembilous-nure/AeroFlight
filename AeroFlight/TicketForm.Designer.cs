@@ -33,6 +33,9 @@
             btnSell = new Button();
             btnCancel = new Button();
             label1 = new Label();
+            numTicketCount = new NumericUpDown();
+            label2 = new Label();
+            ((System.ComponentModel.ISupportInitialize)numTicketCount).BeginInit();
             SuspendLayout();
             // 
             // lblFlightInfo
@@ -46,14 +49,14 @@
             // 
             // txtPassengerName
             // 
-            txtPassengerName.Location = new Point(281, 188);
+            txtPassengerName.Location = new Point(281, 204);
             txtPassengerName.Name = "txtPassengerName";
-            txtPassengerName.Size = new Size(200, 39);
+            txtPassengerName.Size = new Size(433, 39);
             txtPassengerName.TabIndex = 1;
             // 
             // btnSell
             // 
-            btnSell.Location = new Point(387, 266);
+            btnSell.Location = new Point(214, 307);
             btnSell.Name = "btnSell";
             btnSell.Size = new Size(150, 46);
             btnSell.TabIndex = 3;
@@ -63,7 +66,7 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(231, 266);
+            btnCancel.Location = new Point(58, 307);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(150, 46);
             btnCancel.TabIndex = 4;
@@ -73,17 +76,37 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(95, 188);
+            label1.Location = new Point(65, 204);
             label1.Name = "label1";
             label1.Size = new Size(168, 32);
             label1.TabIndex = 5;
             label1.Text = "ПІБ Пасажира";
             // 
+            // numTicketCount
+            // 
+            numTicketCount.Location = new Point(281, 249);
+            numTicketCount.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numTicketCount.Name = "numTicketCount";
+            numTicketCount.Size = new Size(83, 39);
+            numTicketCount.TabIndex = 6;
+            numTicketCount.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(65, 251);
+            label2.Name = "label2";
+            label2.Size = new Size(197, 32);
+            label2.TabIndex = 7;
+            label2.Text = "Кількість квитків";
+            // 
             // TicketForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1778, 907);
+            ClientSize = new Size(972, 626);
+            Controls.Add(label2);
+            Controls.Add(numTicketCount);
             Controls.Add(label1);
             Controls.Add(btnCancel);
             Controls.Add(btnSell);
@@ -91,6 +114,7 @@
             Controls.Add(lblFlightInfo);
             Name = "TicketForm";
             Text = "TicketForm";
+            ((System.ComponentModel.ISupportInitialize)numTicketCount).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -102,5 +126,7 @@
         private Button btnSell;
         private Button btnCancel;
         private Label label1;
+        private NumericUpDown numTicketCount;
+        private Label label2;
     }
 }
