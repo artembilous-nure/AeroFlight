@@ -32,6 +32,8 @@
             dgvPassengers = new DataGridView();
             btnClose = new Button();
             btnExport = new Button();
+            btnExportSingleTicket = new Button();
+            btnReturnTicket = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvPassengers).BeginInit();
             SuspendLayout();
             // 
@@ -52,7 +54,7 @@
             dgvPassengers.Name = "dgvPassengers";
             dgvPassengers.ReadOnly = true;
             dgvPassengers.RowHeadersWidth = 82;
-            dgvPassengers.Size = new Size(1097, 525);
+            dgvPassengers.Size = new Size(1068, 525);
             dgvPassengers.TabIndex = 1;
             // 
             // btnClose
@@ -67,19 +69,41 @@
             // 
             // btnExport
             // 
-            btnExport.Location = new Point(971, 715);
+            btnExport.Location = new Point(810, 715);
             btnExport.Name = "btnExport";
-            btnExport.Size = new Size(253, 46);
+            btnExport.Size = new Size(385, 46);
             btnExport.TabIndex = 3;
-            btnExport.Text = "Експортувати у .txt";
+            btnExport.Text = "Експортувати відомість у .txt";
             btnExport.UseVisualStyleBackColor = true;
             btnExport.Click += btnExport_Click;
+            // 
+            // btnExportSingleTicket
+            // 
+            btnExportSingleTicket.Location = new Point(1201, 361);
+            btnExportSingleTicket.Name = "btnExportSingleTicket";
+            btnExportSingleTicket.Size = new Size(196, 46);
+            btnExportSingleTicket.TabIndex = 4;
+            btnExportSingleTicket.Text = "Друк квитка";
+            btnExportSingleTicket.UseVisualStyleBackColor = true;
+            btnExportSingleTicket.Click += btnExportSingleTicket_Click;
+            // 
+            // btnReturnTicket
+            // 
+            btnReturnTicket.Location = new Point(1201, 425);
+            btnReturnTicket.Name = "btnReturnTicket";
+            btnReturnTicket.Size = new Size(230, 46);
+            btnReturnTicket.TabIndex = 5;
+            btnReturnTicket.Text = "Повернути квиток";
+            btnReturnTicket.UseVisualStyleBackColor = true;
+            btnReturnTicket.Click += btnReturnTicket_Click;
             // 
             // BoardingPassForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1443, 883);
+            Controls.Add(btnReturnTicket);
+            Controls.Add(btnExportSingleTicket);
             Controls.Add(btnExport);
             Controls.Add(btnClose);
             Controls.Add(dgvPassengers);
@@ -97,5 +121,7 @@
         private DataGridView dgvPassengers;
         private Button btnClose;
         private Button btnExport;
+        private Button btnExportSingleTicket;
+        private Button btnReturnTicket;
     }
 }
