@@ -41,24 +41,27 @@
             // lblFlightInfo
             // 
             lblFlightInfo.AutoSize = true;
-            lblFlightInfo.Location = new Point(281, 78);
+            lblFlightInfo.Location = new Point(151, 37);
+            lblFlightInfo.Margin = new Padding(2, 0, 2, 0);
             lblFlightInfo.Name = "lblFlightInfo";
-            lblFlightInfo.Size = new Size(142, 32);
+            lblFlightInfo.Size = new Size(71, 15);
             lblFlightInfo.TabIndex = 0;
             lblFlightInfo.Text = "lblFlightInfo";
             // 
             // txtPassengerName
             // 
-            txtPassengerName.Location = new Point(281, 204);
+            txtPassengerName.Location = new Point(151, 96);
+            txtPassengerName.Margin = new Padding(2, 1, 2, 1);
             txtPassengerName.Name = "txtPassengerName";
-            txtPassengerName.Size = new Size(433, 39);
+            txtPassengerName.Size = new Size(235, 23);
             txtPassengerName.TabIndex = 1;
             // 
             // btnSell
             // 
-            btnSell.Location = new Point(214, 307);
+            btnSell.Location = new Point(115, 151);
+            btnSell.Margin = new Padding(2, 1, 2, 1);
             btnSell.Name = "btnSell";
-            btnSell.Size = new Size(150, 46);
+            btnSell.Size = new Size(81, 22);
             btnSell.TabIndex = 3;
             btnSell.Text = "Продати";
             btnSell.UseVisualStyleBackColor = true;
@@ -66,9 +69,10 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(58, 307);
+            btnCancel.Location = new Point(31, 151);
+            btnCancel.Margin = new Padding(2, 1, 2, 1);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(150, 46);
+            btnCancel.Size = new Size(81, 22);
             btnCancel.TabIndex = 4;
             btnCancel.Text = "Скасувати";
             btnCancel.UseVisualStyleBackColor = true;
@@ -76,35 +80,38 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(65, 204);
+            label1.Location = new Point(35, 96);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(168, 32);
+            label1.Size = new Size(85, 15);
             label1.TabIndex = 5;
             label1.Text = "ПІБ Пасажира";
             // 
             // numTicketCount
             // 
-            numTicketCount.Location = new Point(281, 249);
+            numTicketCount.Location = new Point(151, 121);
+            numTicketCount.Margin = new Padding(2, 1, 2, 1);
             numTicketCount.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numTicketCount.Name = "numTicketCount";
-            numTicketCount.Size = new Size(83, 39);
+            numTicketCount.Size = new Size(45, 23);
             numTicketCount.TabIndex = 6;
             numTicketCount.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(65, 251);
+            label2.Location = new Point(35, 123);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(197, 32);
+            label2.Size = new Size(98, 15);
             label2.TabIndex = 7;
             label2.Text = "Кількість квитків";
             // 
             // TicketForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(972, 626);
+            ClientSize = new Size(523, 293);
             Controls.Add(label2);
             Controls.Add(numTicketCount);
             Controls.Add(label1);
@@ -112,6 +119,7 @@
             Controls.Add(btnSell);
             Controls.Add(txtPassengerName);
             Controls.Add(lblFlightInfo);
+            Margin = new Padding(2, 1, 2, 1);
             Name = "TicketForm";
             Text = "TicketForm";
             ((System.ComponentModel.ISupportInitialize)numTicketCount).EndInit();

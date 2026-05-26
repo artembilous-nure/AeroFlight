@@ -8,11 +8,13 @@ namespace AeroFlight
     public partial class BoardingPassForm : Form
     {
         private Flight _currentFlight;
+        private FlightManager _manager; 
 
-        public BoardingPassForm(Flight flight)
+        public BoardingPassForm(Flight flight, FlightManager manager)
         {
             InitializeComponent();
             _currentFlight = flight;
+            _manager = manager; // Зберігаємо менеджера
             this.CancelButton = btnClose;
 
             // Викликаємо наш метод для початкового завантаження таблиці
@@ -22,8 +24,7 @@ namespace AeroFlight
         /// Допоміжний метод для завантаження та оновлення таблиці квитків.
         private void RefreshTicketsGrid()
         {
-            var allTickets = DataManager.LoadTickets();
-            var flightTickets = allTickets.Where(t => t.FlightNumber == _currentFlight.FlightNumber).ToList();
+            var flightTickets = _manager.GetTicketsForFlight(_currentFlight.FlightNumber);
 
             int totalSold = flightTickets.Sum(t => t.TicketCount);
             lblFlightInfoBoarding.Text = $"Рейс: {_currentFlight.FlightNumber} | Маршрут: {_currentFlight.Route}\nПродано квитків загалом: {totalSold}";
@@ -106,15 +107,8 @@ namespace AeroFlight
 
             if (result == DialogResult.Yes)
             {
-                // 1. Видаляємо квиток із бази квитків
-                var allTickets = DataManager.LoadTickets();
-                var ticketToRemove = allTickets.FirstOrDefault(t => t.TicketId == selectedTicket.TicketId);
-
-                if (ticketToRemove != null)
-                {
-                    allTickets.Remove(ticketToRemove);
-                    DataManager.SaveTickets(allTickets);
-                }
+                // 1. Видаляємо квиток через менеджера (без прямого звернення до DataManager)
+                _manager.RemoveTicket(selectedTicket.TicketId);
 
                 // 2. Повертаємо 1 вільне місце на рейс
                 _currentFlight.FreeSeats += 1;
@@ -125,7 +119,7 @@ namespace AeroFlight
             }
         }
 
-        /// <summary> Експорт (друк) одного обраного квитка </summary>
+        /// Друк одного обраного квитка
         private void btnExportSingleTicket_Click(object sender, EventArgs e)
         {
             if (dgvPassengers.CurrentRow == null)
@@ -139,13 +133,13 @@ namespace AeroFlight
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
                 sfd.Filter = "Text files (*.txt)|*.txt";
-                // Пропонуємо ім'я файлу на основі ПІБ пасажира (замінюємо пробіли на підкреслення)
+                // Пропонуємо ім'я файлу на основі ПІБ пасажира 
                 string safeName = selectedTicket.PassengerName.Replace(" ", "_");
                 sfd.FileName = $"Ticket_{_currentFlight.FlightNumber}_{safeName}.txt";
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
-                    // Формуємо красивий дизайн індивідуального квитка
+                    // Формуємо квиток
                     var lines = new List<string>
                     {
                         "=========================================",

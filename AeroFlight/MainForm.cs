@@ -160,11 +160,8 @@ namespace AeroFlight
                     int soldCount = form.GeneratedTickets.Count;
 
                     selectedFlight.FreeSeats -= soldCount;
-                    _manager.UpdateFlight(); // Зберігаємо зміну вільних місць через менеджера
-
-                    var tickets = DataManager.LoadTickets();
-                    tickets.AddRange(form.GeneratedTickets);
-                    DataManager.SaveTickets(tickets);
+                    _manager.AddTickets(form.GeneratedTickets);
+                    _manager.UpdateFlight(); // Зберігаємо зміну вільних місць
 
                     RefreshGrid(_manager.GetAllFlights());
                     MessageBox.Show($"Успішно оформлено квитків: {soldCount} на ім'я {form.GeneratedTickets[0].PassengerName}!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -174,7 +171,6 @@ namespace AeroFlight
 
         private void btnBoardingPass_Click(object sender, EventArgs e)
         {
-            // Цей метод залишається без змін (див. свій попередній код)
             if (dgvFlights.CurrentRow == null)
             {
                 MessageBox.Show("Будь ласка, оберіть рейс у таблиці.", "Увага", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -183,7 +179,8 @@ namespace AeroFlight
 
             Flight selectedFlight = (Flight)dgvFlights.CurrentRow.DataBoundItem;
 
-            using (BoardingPassForm form = new BoardingPassForm(selectedFlight))
+            // Передаємо _manager у форму посадкової відомості
+            using (BoardingPassForm form = new BoardingPassForm(selectedFlight, _manager))
             {
                 form.ShowDialog();
                 _manager.UpdateFlight();

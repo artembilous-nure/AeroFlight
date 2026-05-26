@@ -7,14 +7,20 @@ namespace AeroFlight
     /// Клас-колекція (Менеджер рейсів).
     public class FlightManager
     {
-        // Наша приватна колекція рейсів
+        // Наші приватні колекції
         private List<Flight> _flights;
+        private List<Ticket> _tickets;
 
         public FlightManager()
         {
             // При створенні менеджера одразу завантажуємо дані з файлу
             _flights = DataManager.LoadFlights();
+            _tickets = DataManager.LoadTickets();
         }
+
+        // ==========================================
+        // РОБОТА З РЕЙСАМИ
+        // ==========================================
 
         /// Отримати весь список рейсів
         public List<Flight> GetAllFlights()
@@ -92,7 +98,7 @@ namespace AeroFlight
                 {
                     candidateDate = candidateDate.AddDays(7);
                 }
-
+                
                 if (candidateDate < bestDate)
                 {
                     bestDate = candidateDate;
@@ -100,6 +106,34 @@ namespace AeroFlight
             }
 
             return bestDate;
+        }
+
+        // ==========================================
+        // РОБОТА З КВИТКАМИ 
+        // ==========================================
+
+        /// Отримати всі квитки для конкретного рейсу
+        public List<Ticket> GetTicketsForFlight(string flightNumber)
+        {
+            return _tickets.Where(t => t.FlightNumber == flightNumber).ToList();
+        }
+
+        /// Додати нові продані квитки у колекцію та зберегти
+        public void AddTickets(List<Ticket> newTickets)
+        {
+            _tickets.AddRange(newTickets);
+            DataManager.SaveTickets(_tickets);
+        }
+
+        /// Повернути (видалити) квиток за його ID та зберегти
+        public void RemoveTicket(string ticketId)
+        {
+            var ticketToRemove = _tickets.FirstOrDefault(t => t.TicketId == ticketId);
+            if (ticketToRemove != null)
+            {
+                _tickets.Remove(ticketToRemove);
+                DataManager.SaveTickets(_tickets);
+            }
         }
     }
 }

@@ -65,7 +65,7 @@ namespace AeroFlight
                 return;
             }
 
-            // 5. Валідація: НОВА РОЗУМНА ПЕРЕВІРКА ДНІВ ПОЛЬОТУ
+            // 5. Валідація: перевірка днів тижня
             string daysInput = txtDays.Text.Trim();
             string[] enteredDays = daysInput.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
             string[] validDays = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
